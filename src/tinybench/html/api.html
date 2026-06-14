@@ -1,0 +1,1141 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html">
+
+    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>tinyecs API - tinybench 0.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-api-pre-name: orange;
+  --color-api-name: orange;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-api-pre-name: orange;
+  --color-api-name: orange;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">tinybench 0.0.2 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  
+  <span class="sidebar-brand-text">tinybench 0.0.2 documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/dickerdackel/tinybench/blob/main/docs/source/api.rst?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/dickerdackel/tinybench/edit/main/docs/source/api.rst" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="tinyecs-api">
+<h1><a class="toc-backref" href="#id1" role="doc-backlink">tinyecs API</a><a class="headerlink" href="#tinyecs-api" title="Link to this heading">¶</a></h1>
+<nav class="contents this-will-duplicate-information-and-it-is-still-useful-here" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#tinyecs-api" id="id1">tinyecs API</a></p>
+<ul>
+<li><p><a class="reference internal" href="#primary-functions" id="id2">Primary functions</a></p></li>
+<li><p><a class="reference internal" href="#requesting-components" id="id3">Requesting components</a></p></li>
+<li><p><a class="reference internal" href="#ecs-management" id="id4">ECS Management</a></p></li>
+<li><p><a class="reference internal" href="#running-systems-in-bulk" id="id5">Running systems in bulk</a></p></li>
+<li><p><a class="reference internal" href="#other-helpers" id="id6">Other helpers</a></p></li>
+<li><p><a class="reference internal" href="#archetypes" id="id7">Archetypes</a></p></li>
+<li><p><a class="reference internal" href="#properties" id="id8">Properties</a></p></li>
+<li><p><a class="reference internal" href="#exceptions" id="id9">Exceptions</a></p></li>
+<li><p><a class="reference internal" href="#type-hinting" id="id10">Type-hinting</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="primary-functions">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Primary functions</a><a class="headerlink" href="#primary-functions" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.create_entity">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">create_entity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tag</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">EntityID</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">components</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">ComponentID</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Component</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">properties</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_OptionalProperties</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">EntityID</span></span></span><a class="reference internal" href="_modules/tinyecs.html#create_entity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.create_entity" title="Link to this definition">¶</a></dt>
+<dd><p>Create a new entity.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tag</strong> – an optional ID for the entity, e.g. “player” if no tag is passed, a uuid is generated</p></li>
+<li><p><strong>components</strong> – A dict with component IDs as keys and components as values (see add_component)</p></li>
+<li><p><strong>properties</strong> – An iterable of properties</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The entity ID.  Same as given if one is passed, otherwise a uuid4</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.add_component">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">add_component</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">eid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">EntityID</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ComponentID</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Component</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ComponentID</span></span></span><a class="reference internal" href="_modules/tinyecs.html#add_component"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.add_component" title="Link to this definition">¶</a></dt>
+<dd><p>Add a component to the registry.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>eid</strong> – The entity id to add the component to</p></li>
+<li><p><strong>cid</strong> – An identifier for the component This will be used to assign systems to entities</p></li>
+<li><p><strong>comp</strong> – The actual data object A comp can be anything that holds data, just a string, e.g. a name, a SimpleNamespace, a dataclass, …</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The <cite>cid</cite> that was put in as an argument.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#tinyecs.UnknownEntityError" title="tinyecs.UnknownEntityError"><strong>UnknownEntityError</strong></a> – If the <cite>eid</cite> doesn’t exist in the registry.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Technically, there is no reason a comp object couldn’t
+have methods, but by concept, functionality is reserved for the System
+working on the components, not the component itself.</p>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.add_components">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">add_components</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">eid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">EntityID</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">components</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">ComponentID</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Component</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">ComponentID</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/tinyecs.html#add_components"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.add_components" title="Link to this definition">¶</a></dt>
+<dd><p>A convenience wrapper around add_component.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>components</strong> – A dict with component IDs as keys and components as values (see add_component)</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.remove_entity">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">remove_entity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">eid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">EntityID</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/tinyecs.html#remove_entity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.remove_entity" title="Link to this definition">¶</a></dt>
+<dd><p>Remove an entity from the system.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>eid</strong> – The entity ID</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p>Removes all bindings to components and the entity_id itself from the
+registry.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Non-existent entity_ids will be silently ignored.</p>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.remove_component">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">remove_component</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">eid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">EntityID</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">cids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ComponentID</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/tinyecs.html#remove_component"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.remove_component" title="Link to this definition">¶</a></dt>
+<dd><p>Remove one or more components from an entity.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>eid</strong> – The entity to remove the component from</p></li>
+<li><p><strong>cids</strong> – The component ids to remove</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p>If the component has a shutdown_ attribute, it is assumed to be a list of
+zero parameter functions to be called in order.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the entity no longer exists, the error is silently ignored.</p>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.run_system">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">run_system</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fn</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SystemFunction</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">cids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ComponentID</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">has_properties</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_OptionalProperties</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">_RunSystemResult</span></span></span><a class="reference internal" href="_modules/tinyecs.html#run_system"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.run_system" title="Link to this definition">¶</a></dt>
+<dd><p>Run the system for the matching cids.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dt</strong> – delta time since the last frame (miliseconds)</p></li>
+<li><p><strong>fn</strong> – the actual system function</p></li>
+<li><p><strong>cids</strong> – the components to run on</p></li>
+<li><p><strong>has_properties</strong> – set of required properties</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A dictionary with entity IDs as key and the function result as value</p>
+</dd>
+</dl>
+<p>For every entity that has all the listed components, <code class="docutils literal notranslate"><span class="pre">fn</span></code> is run.  The
+function prototype of <code class="docutils literal notranslate"><span class="pre">fn</span></code> is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">callback</span><span class="p">(</span><span class="n">dt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">eid</span><span class="p">:</span> <span class="n">EntityID</span><span class="p">,</span> <span class="o">*</span><span class="n">comps</span><span class="p">:</span> <span class="n">Component</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span>
+</pre></div>
+</div>
+<p>The list can further be narrowed down my filtering for given properties.</p>
+<p>This function is a direct call.  Alternatively, you can use add_system
+combined with run_all_systems or run_domain below.</p>
+</dd></dl>
+
+</section>
+<section id="requesting-components">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Requesting components</a><a class="headerlink" href="#requesting-components" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.comp_of_eid">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">comp_of_eid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">eid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">EntityID</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ComponentID</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Component</span></span></span><a class="reference internal" href="_modules/tinyecs.html#comp_of_eid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.comp_of_eid" title="Link to this definition">¶</a></dt>
+<dd><p>Get a single component from an entity.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>eid</strong> – The entity id from which to get the component</p></li>
+<li><p><strong>cid</strong> – The component id to filter for</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The requested component of the given entity ID</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.comps_of_eid">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">comps_of_eid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">eid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">EntityID</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">cids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ComponentID</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">Component</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/tinyecs.html#comps_of_eid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.comps_of_eid" title="Link to this definition">¶</a></dt>
+<dd><p>Get components from the eid for the specified cids.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>eid</strong> – the entity id from which to get the components</p></li>
+<li><p><strong>cids</strong> – the list of components to fetch</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The (filtered) components of eid</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="#tinyecs.UnknownEntityError" title="tinyecs.UnknownEntityError"><strong>UnknownEntityError</strong></a> – If the entity is not registered (anymore).</p></li>
+<li><p><a class="reference internal" href="#tinyecs.UnknownComponentError" title="tinyecs.UnknownComponentError"><strong>UnknownComponentError</strong></a> – If the passed component couldn’t be found.</p></li>
+</ul>
+</dd>
+</dl>
+<p>While cids_of_eid gets component IDs, this function now gets the actual
+components containing the data.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If cids is empty or None, returns all components of eid.</p>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.eid_has">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">eid_has</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">eid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">EntityID</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">cids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ComponentID</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/tinyecs.html#eid_has"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.eid_has" title="Link to this definition">¶</a></dt>
+<dd><p>Check if entity eid has all listed cids.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cids</strong> – All component ids that need to match</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if all given cids are available for the specified eid</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="ecs-management">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">ECS Management</a><a class="headerlink" href="#ecs-management" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.reset">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/tinyecs.html#reset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.reset" title="Link to this definition">¶</a></dt>
+<dd><p>Remove everything registered in the ECS.</p>
+<p>Use this to clear everything, e.g. before a new game or when restarting a
+game state.</p>
+</dd></dl>
+
+</section>
+<section id="running-systems-in-bulk">
+<span id="api-bulk-run"></span><h2><a class="toc-backref" href="#id5" role="doc-backlink">Running systems in bulk</a><a class="headerlink" href="#running-systems-in-bulk" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.run_bulk_system">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">run_bulk_system</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fn</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SystemFunction</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">cids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ComponentID</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">has_properties</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_OptionalProperties</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="reference internal" href="_modules/tinyecs.html#run_bulk_system"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.run_bulk_system" title="Link to this definition">¶</a></dt>
+<dd><p>Run the bulk system for all entities with matching cids.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dt</strong> – delta time since the last frame (miliseconds)</p></li>
+<li><p><strong>fn</strong> – the actual system function</p></li>
+<li><p><strong>cids</strong> – the components to run on</p></li>
+<li><p><strong>has_properties</strong> – set of required properties</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A dictionary with entity IDs as key and the function result as value</p>
+</dd>
+</dl>
+<p>The fn is called with a list of entity ID and components tuples of all
+entities that contain the listed components.  The list can further be
+narrowed down my filtering for given properties.</p>
+<p><code class="docutils literal notranslate"><span class="pre">fn</span></code> is called given a list of <code class="docutils literal notranslate"><span class="pre">(EntityID,</span> <span class="pre">(components,...))</span></code>. In
+contrast to <code class="docutils literal notranslate"><span class="pre">run_system</span></code>, the user is responsible to loop over the list.</p>
+<p>The prototype of <code class="docutils literal notranslate"><span class="pre">fn</span></code> is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">callback</span><span class="p">(</span><span class="n">dt</span><span class="p">:</span> <span class="n">call_list</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">EntityID</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">Component</span><span class="p">]]])</span> <span class="o">-&gt;</span> <span class="n">Any</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.add_system">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">add_system</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fn</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SystemFunction</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">cids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ComponentID</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/tinyecs.html#add_system"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.add_system" title="Link to this definition">¶</a></dt>
+<dd><p>Add a system for the specifiied cids.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>fn</strong> – The system function</p></li>
+<li><p><strong>cids</strong> – The component ids that are required for this system</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p>The prototype for the function is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">fn</span><span class="p">(</span><span class="n">delta_time</span><span class="p">,</span> <span class="n">eid</span><span class="p">,</span> <span class="o">*</span><span class="n">comps</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>where delta_time is e.g. the miliseconds from a pygame tick.  eid is the id
+of the entity that matches, and *comps are all requested components for
+this specific entity.</p>
+<p>This function is called for every entity that matches all specified
+component ids.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Registering a system automatically creates an <cite>archetype</cite> from the given <cite>cids</cite></p>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.remove_system">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">remove_system</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fn</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SystemFunction</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/tinyecs.html#remove_system"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.remove_system" title="Link to this definition">¶</a></dt>
+<dd><p>Remove the given function from the registry.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>fn</strong> – The system function</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p>Remove the match for this function from the registry</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In contrast to <cite>add_system</cite>, an existing <cite>archetype</cite> is not automatically removed.</p>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.run_all_systems">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">run_all_systems</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">SystemFunction</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">_RunSystemResult</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/tinyecs.html#run_all_systems"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.run_all_systems" title="Link to this definition">¶</a></dt>
+<dd><p>Run all registered systems.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>dt</strong> – Delta time</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A dict of function as key, and the result of run_system as value</p>
+</dd>
+</dl>
+<p>This calls above run_system for all registered systems with their
+appropriate components.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.add_system_to_domain">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">add_system_to_domain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">domain</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DomainID</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">system</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SystemFunction</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/tinyecs.html#add_system_to_domain"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.add_system_to_domain" title="Link to this definition">¶</a></dt>
+<dd><p>Create or extend a domain with the given system.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>system</strong> – The system function</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p>Domains are collections of systems that can run with a single function
+call run_domain.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The system must first be registered with add_system.</p>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.remove_system_from_domain">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">remove_system_from_domain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">domain</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DomainID</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">system</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SystemFunction</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/tinyecs.html#remove_system_from_domain"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.remove_system_from_domain" title="Link to this definition">¶</a></dt>
+<dd><p>Remove a registered system from the given domain.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>system</strong> – The system function</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the system is not in the domain, the error is silently ignored.</p>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.run_domain">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">run_domain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">domain</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DomainID</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">SystemFunction</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">_RunSystemResult</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/tinyecs.html#run_domain"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.run_domain" title="Link to this definition">¶</a></dt>
+<dd><p>Run all systems within domain.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>dt</strong> – Delta time</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A dict of function as key, and the result of run_system as value</p>
+</dd>
+</dl>
+<p>This is the same as run_all_systems, but limited to a specific domain.</p>
+</dd></dl>
+
+</section>
+<section id="other-helpers">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Other helpers</a><a class="headerlink" href="#other-helpers" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.cid_of_comp">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">cid_of_comp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">eid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">EntityID</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Component</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ComponentID</span></span></span><a class="reference internal" href="_modules/tinyecs.html#cid_of_comp"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.cid_of_comp" title="Link to this definition">¶</a></dt>
+<dd><p>Get the cid of a component.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>eid</strong> – The entity ID</p></li>
+<li><p><strong>comp</strong> – The component to identify</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The cid that the given component was added under.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="#tinyecs.UnknownEntityError" title="tinyecs.UnknownEntityError"><strong>UnknownEntityError</strong></a> – If the entity is not registered (anymore).</p></li>
+<li><p><a class="reference internal" href="#tinyecs.UnknownComponentError" title="tinyecs.UnknownComponentError"><strong>UnknownComponentError</strong></a> – If the passed component couldn’t be found.</p></li>
+</ul>
+</dd>
+</dl>
+<p>A system only receives an actual component, but cannot know under which
+name this was targetted.  This function searches the cid of the given
+component.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is a relatively expensive operation, but since it will
+mostly be used to clean up old connections between entities, it should
+be a one-shot and worth the price.</p>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.cids_of_eid">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">cids_of_eid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">eid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">EntityID</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">ComponentID</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/tinyecs.html#cids_of_eid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.cids_of_eid" title="Link to this definition">¶</a></dt>
+<dd><p>Return the list of component IDs of the specified entity.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>eid</strong> – The entity ID</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>List of component IDs of this entity</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#tinyecs.UnknownEntityError" title="tinyecs.UnknownEntityError"><strong>UnknownEntityError</strong></a> – If the entity is not registered (anymore).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.eid_of_comp">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">eid_of_comp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">comp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Component</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">{typing.Unpack[EntityID]}</span></span></span><a class="reference internal" href="_modules/tinyecs.html#eid_of_comp"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.eid_of_comp" title="Link to this definition">¶</a></dt>
+<dd><p>Find the entity id for object comp.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>comp</strong> – The component to find the entity of</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The entity_id the given component belongs to</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.eids_by_cids">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">eids_by_cids</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">cids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ComponentID</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">has_properties</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_OptionalProperties</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">EntityID</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">Component</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/tinyecs.html#eids_by_cids"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.eids_by_cids" title="Link to this definition">¶</a></dt>
+<dd><p>Get eids that match all specified cids.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cids</strong> – All component ids that need to match</p></li>
+<li><p><strong>as_properties</strong> – Optional set/tuple/list of required properties</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A list of tuples of entity IDs and components</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.has">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">has</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">eid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">EntityID</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">has_properties</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_OptionalProperties</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/tinyecs.html#has"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.has" title="Link to this definition">¶</a></dt>
+<dd><p>Check if the given eid is valid.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>eid</strong> – The entity to verify</p></li>
+<li><p><strong>has_properties</strong> – Optional set of required properties</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if the eid is valid</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>There is no reason to not use <cite>eid in tinyecs.eidx</cite>.  This is
+just for people who prefer a functional interface.</p>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.healthcheck">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">healthcheck</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/tinyecs.html#healthcheck"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.healthcheck" title="Link to this definition">¶</a></dt>
+<dd><p>Perform a health check on the registry.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True if successful, RegistryError exception otherwise.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tinyecs.RegistryError" title="tinyecs.RegistryError"><strong>RegistryError</strong></a> – If inconsistencies are found in the registry.</p>
+</dd>
+</dl>
+<p>This function checks if the cross references between the entity index and
+the component index are still bi-directional.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This function is performance heavy and not designed to use in a
+system. It’s intended for debugging purposes only, e.g. after setting a
+breakpoint.</p>
+</div>
+</dd></dl>
+
+</section>
+<section id="archetypes">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Archetypes</a><a class="headerlink" href="#archetypes" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.create_archetype">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">create_archetype</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">cids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ComponentID</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/tinyecs.html#create_archetype"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.create_archetype" title="Link to this definition">¶</a></dt>
+<dd><p>Create an archetype from the provided cids.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cids</strong> – The list of cids that define the archetype.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p>An archetype is a fixed combination of components.  Each time a component
+is added or removed from an entity, that entity and its components are
+added/removed from the archetype.</p>
+<p>This removes the need to search through all entities for the matching cids
+in favour of returning the finished list directly.</p>
+<p>Since every system is usually run every frame, there are a <em>lot</em> of
+searches, which is very expensive.</p>
+<p>The cost to insert/remove an entity into/from the archetype is a rather
+small operation that is only done when the entity is changed.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Archetypes are created automatically as soon as a system runs
+for the first time.  Manually creating an archetype is only useful if
+a function wishes to work on a set of entities outside the
+<cite>run_system</cite> framework.</p>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.add_to_archetype">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">add_to_archetype</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">eid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">EntityID</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/tinyecs.html#add_to_archetype"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.add_to_archetype" title="Link to this definition">¶</a></dt>
+<dd><p>Make sure, eid is registered with all appropriate archetypes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>eids</strong> – The entity ID to add to the archetype</p>
+</dd>
+</dl>
+<p>There should be no need to call this function manually.  It’s called
+internally, when a new component is added to an entity which makes this
+entity belong into an archetype it wasn’t a member of before.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.comps_of_archetype">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">comps_of_archetype</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">cids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ComponentID</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">has_properties</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_OptionalProperties</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">_EntityComponentsBundle</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/tinyecs.html#comps_of_archetype"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.comps_of_archetype" title="Link to this definition">¶</a></dt>
+<dd><p>Return the given archetype.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cids</strong> – The cids that define the archetype.</p></li>
+<li><p><strong>has_properties</strong> – Optional set of required properties</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A list of tuples of (eid, components)</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#tinyecs.UnknownArchetypeError" title="tinyecs.UnknownArchetypeError"><strong>UnknownArchetypeError</strong></a> – If the given archetype doesn’t exist.</p>
+</dd>
+</dl>
+<p>Primarily used internally by <cite>run_system</cite>.</p>
+<p>Returns a list of tuples consisting of eid and components.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.remove_archetype">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">remove_archetype</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">ComponentID</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/tinyecs.html#remove_archetype"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.remove_archetype" title="Link to this definition">¶</a></dt>
+<dd><p>Remove an archetype from the system. (See <cite>add_archetype</cite>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cids</strong> – The list of component IDs that construct the archetype.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.remove_from_archetype">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">remove_from_archetype</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">eid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">EntityID</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ComponentID</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/tinyecs.html#remove_from_archetype"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.remove_from_archetype" title="Link to this definition">¶</a></dt>
+<dd><p>Make sure, eid is only registered with appropriate archetypes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>eids</strong> – The entity ID to remove from the archetype</p></li>
+<li><p><strong>cid</strong> – An optional component ID.</p></li>
+</ul>
+</dd>
+</dl>
+<p>There should be no need to call this function manually.  It’s called
+internally, when a component is removed from an entity, so that the entity
+no longer belongs to that archetype.</p>
+</dd></dl>
+
+</section>
+<section id="properties">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">Properties</a><a class="headerlink" href="#properties" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.set_property">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">set_property</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">eid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">EntityID</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">property</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Property</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/tinyecs.html#set_property"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.set_property" title="Link to this definition">¶</a></dt>
+<dd><p>Add a property to the given entity.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>eid</strong> – The entity id to add the component to</p></li>
+<li><p><strong>property</strong> – A flag or tag that can be filtered, e.g. ‘is_drawable’</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#tinyecs.UnknownEntityError" title="tinyecs.UnknownEntityError"><strong>UnknownEntityError</strong></a> – If the entity is not registered (anymore).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.set_properties">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">set_properties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">eid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">EntityID</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">properties</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">Property</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/tinyecs.html#set_properties"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.set_properties" title="Link to this definition">¶</a></dt>
+<dd><p>Add a list of properties to the given entity.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>eid</strong> – The entity ID to add the properties to.</p></li>
+<li><p><strong>property</strong> – The list of properties to add.</p></li>
+</ul>
+</dd>
+</dl>
+<p>This is just a convenience wrapper around <cite>set_property</cite>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.remove_property">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">remove_property</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">eid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">EntityID</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prop</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Property</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/tinyecs.html#remove_property"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.remove_property" title="Link to this definition">¶</a></dt>
+<dd><p>Removes a property from the given entity.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>eid</strong> – The entity id to add the component to</p></li>
+<li><p><strong>property</strong> – The property to remove</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#tinyecs.UnknownEntityError" title="tinyecs.UnknownEntityError"><strong>UnknownEntityError</strong></a> – If the entity is not registered (anymore).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.has_property">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">has_property</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">eid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">EntityID</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prop</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Property</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/tinyecs.html#has_property"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.has_property" title="Link to this definition">¶</a></dt>
+<dd><p>Checks if the given entity has that property.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>eid</strong> – The entity id to add the component to</p></li>
+<li><p><strong>property</strong> – The property to check for</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if the property is set for the given entity</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#tinyecs.UnknownEntityError" title="tinyecs.UnknownEntityError"><strong>UnknownEntityError</strong></a> – If the entity is not registered (anymore).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.clear_properties">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">clear_properties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">eid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">EntityID</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/tinyecs.html#clear_properties"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.clear_properties" title="Link to this definition">¶</a></dt>
+<dd><p>Removes all properties from the given entity.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>eid</strong> – The entity id to add the component to</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#tinyecs.UnknownEntityError" title="tinyecs.UnknownEntityError"><strong>UnknownEntityError</strong></a> – If the entity is not registered (anymore).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.eids_by_property">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">eids_by_property</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">properties</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Property</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">EntityID</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/tinyecs.html#eids_by_property"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.eids_by_property" title="Link to this definition">¶</a></dt>
+<dd><p>Get a list of entities that match all given properties.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>properties</strong> – All properties that need to match</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Entities matching the given properties</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tinyecs.purge_by_property">
+<span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">purge_by_property</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">properties</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Property</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/tinyecs.html#purge_by_property"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.purge_by_property" title="Link to this definition">¶</a></dt>
+<dd><p>Purge entities that match all given properties.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>properties</strong> – All properties that need to match</p>
+</dd>
+</dl>
+<p>This is useful to clean up all entities belonging to a sub state without
+impacting the remaining registry.</p>
+</dd></dl>
+
+</section>
+<section id="exceptions">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">Exceptions</a><a class="headerlink" href="#exceptions" title="Link to this heading">¶</a></h2>
+<dl class="py exception">
+<dt class="sig sig-object py" id="tinyecs.UnknownEntityError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">UnknownEntityError</span></span><a class="reference internal" href="_modules/tinyecs.html#UnknownEntityError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.UnknownEntityError" title="Link to this definition">¶</a></dt>
+<dd><p>Raised if information from an unknown entity is requested.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="tinyecs.UnknownComponentError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">UnknownComponentError</span></span><a class="reference internal" href="_modules/tinyecs.html#UnknownComponentError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.UnknownComponentError" title="Link to this definition">¶</a></dt>
+<dd><p>Raised if an unknown component is requested.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="tinyecs.UnknownSystemError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">UnknownSystemError</span></span><a class="reference internal" href="_modules/tinyecs.html#UnknownSystemError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.UnknownSystemError" title="Link to this definition">¶</a></dt>
+<dd><p>Raised if an unknown system is requested.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="tinyecs.UnknownArchetypeError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">UnknownArchetypeError</span></span><a class="reference internal" href="_modules/tinyecs.html#UnknownArchetypeError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.UnknownArchetypeError" title="Link to this definition">¶</a></dt>
+<dd><p>Raised if an unknown archetype is requested.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="tinyecs.RegistryError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">tinyecs.</span></span><span class="sig-name descname"><span class="pre">RegistryError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">error</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">eid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">component</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">properties</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tinyecs.html#RegistryError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tinyecs.RegistryError" title="Link to this definition">¶</a></dt>
+<dd><p>Raised if an inconsistency is found in the internal ecs registry.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>error</strong> – The actual error message</p></li>
+<li><p><strong>eid</strong> – The entity ID of the defective registry entry</p></li>
+<li><p><strong>cid</strong> – The component ID of the defective registry entry</p></li>
+<li><p><strong>component</strong> – The component object of the defective registry entry</p></li>
+<li><p><strong>eid</strong> – The properties of the defective registry entry</p></li>
+</ul>
+</dd>
+</dl>
+<p>Contains an error message and the registry objects that have been
+identified as inconsistent.</p>
+</dd></dl>
+
+</section>
+<section id="type-hinting">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">Type-hinting</a><a class="headerlink" href="#type-hinting" title="Link to this heading">¶</a></h2>
+<p>For readability in your code, if you use type hinting, tinyecs defines the
+following aliases:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nb">type</span> <span class="n">EntityID</span> <span class="o">=</span> <span class="n">Hashable</span>
+<span class="nb">type</span> <span class="n">ComponentID</span> <span class="o">=</span> <span class="n">Hashable</span>
+<span class="nb">type</span> <span class="n">DomainID</span> <span class="o">=</span> <span class="n">Hashable</span>
+<span class="nb">type</span> <span class="n">Property</span> <span class="o">=</span> <span class="n">Hashable</span>
+<span class="nb">type</span> <span class="n">Component</span> <span class="o">=</span> <span class="nb">object</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2025, Michael &#34;Dicker Dackel&#34; Lamertz
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">tinyecs API</a><ul>
+<li><a class="reference internal" href="#primary-functions">Primary functions</a><ul>
+<li><a class="reference internal" href="#tinyecs.create_entity"><code class="docutils literal notranslate"><span class="pre">create_entity()</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.add_component"><code class="docutils literal notranslate"><span class="pre">add_component()</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.add_components"><code class="docutils literal notranslate"><span class="pre">add_components()</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.remove_entity"><code class="docutils literal notranslate"><span class="pre">remove_entity()</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.remove_component"><code class="docutils literal notranslate"><span class="pre">remove_component()</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.run_system"><code class="docutils literal notranslate"><span class="pre">run_system()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#requesting-components">Requesting components</a><ul>
+<li><a class="reference internal" href="#tinyecs.comp_of_eid"><code class="docutils literal notranslate"><span class="pre">comp_of_eid()</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.comps_of_eid"><code class="docutils literal notranslate"><span class="pre">comps_of_eid()</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.eid_has"><code class="docutils literal notranslate"><span class="pre">eid_has()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#ecs-management">ECS Management</a><ul>
+<li><a class="reference internal" href="#tinyecs.reset"><code class="docutils literal notranslate"><span class="pre">reset()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#running-systems-in-bulk">Running systems in bulk</a><ul>
+<li><a class="reference internal" href="#tinyecs.run_bulk_system"><code class="docutils literal notranslate"><span class="pre">run_bulk_system()</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.add_system"><code class="docutils literal notranslate"><span class="pre">add_system()</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.remove_system"><code class="docutils literal notranslate"><span class="pre">remove_system()</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.run_all_systems"><code class="docutils literal notranslate"><span class="pre">run_all_systems()</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.add_system_to_domain"><code class="docutils literal notranslate"><span class="pre">add_system_to_domain()</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.remove_system_from_domain"><code class="docutils literal notranslate"><span class="pre">remove_system_from_domain()</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.run_domain"><code class="docutils literal notranslate"><span class="pre">run_domain()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#other-helpers">Other helpers</a><ul>
+<li><a class="reference internal" href="#tinyecs.cid_of_comp"><code class="docutils literal notranslate"><span class="pre">cid_of_comp()</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.cids_of_eid"><code class="docutils literal notranslate"><span class="pre">cids_of_eid()</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.eid_of_comp"><code class="docutils literal notranslate"><span class="pre">eid_of_comp()</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.eids_by_cids"><code class="docutils literal notranslate"><span class="pre">eids_by_cids()</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.has"><code class="docutils literal notranslate"><span class="pre">has()</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.healthcheck"><code class="docutils literal notranslate"><span class="pre">healthcheck()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#archetypes">Archetypes</a><ul>
+<li><a class="reference internal" href="#tinyecs.create_archetype"><code class="docutils literal notranslate"><span class="pre">create_archetype()</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.add_to_archetype"><code class="docutils literal notranslate"><span class="pre">add_to_archetype()</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.comps_of_archetype"><code class="docutils literal notranslate"><span class="pre">comps_of_archetype()</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.remove_archetype"><code class="docutils literal notranslate"><span class="pre">remove_archetype()</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.remove_from_archetype"><code class="docutils literal notranslate"><span class="pre">remove_from_archetype()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#properties">Properties</a><ul>
+<li><a class="reference internal" href="#tinyecs.set_property"><code class="docutils literal notranslate"><span class="pre">set_property()</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.set_properties"><code class="docutils literal notranslate"><span class="pre">set_properties()</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.remove_property"><code class="docutils literal notranslate"><span class="pre">remove_property()</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.has_property"><code class="docutils literal notranslate"><span class="pre">has_property()</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.clear_properties"><code class="docutils literal notranslate"><span class="pre">clear_properties()</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.eids_by_property"><code class="docutils literal notranslate"><span class="pre">eids_by_property()</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.purge_by_property"><code class="docutils literal notranslate"><span class="pre">purge_by_property()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#exceptions">Exceptions</a><ul>
+<li><a class="reference internal" href="#tinyecs.UnknownEntityError"><code class="docutils literal notranslate"><span class="pre">UnknownEntityError</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.UnknownComponentError"><code class="docutils literal notranslate"><span class="pre">UnknownComponentError</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.UnknownSystemError"><code class="docutils literal notranslate"><span class="pre">UnknownSystemError</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.UnknownArchetypeError"><code class="docutils literal notranslate"><span class="pre">UnknownArchetypeError</span></code></a></li>
+<li><a class="reference internal" href="#tinyecs.RegistryError"><code class="docutils literal notranslate"><span class="pre">RegistryError</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#type-hinting">Type-hinting</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=d58853b1"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>

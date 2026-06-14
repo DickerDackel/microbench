@@ -1,0 +1,1214 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html">
+
+    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>tinyecs - tinybench 0.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-api-pre-name: orange;
+  --color-api-name: orange;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-api-pre-name: orange;
+  --color-api-name: orange;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">tinybench 0.0.2 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">tinybench 0.0.2 documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <h1>Source code for tinyecs</h1><div class="highlight"><pre>
+<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Hashable</span><span class="p">,</span> <span class="n">Iterable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Protocol</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">uuid</span><span class="w"> </span><span class="kn">import</span> <span class="n">uuid4</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Component&#39;</span><span class="p">,</span> <span class="s1">&#39;ComponentID&#39;</span><span class="p">,</span> <span class="s1">&#39;DomainID&#39;</span><span class="p">,</span> <span class="s1">&#39;EntityID&#39;</span><span class="p">,</span> <span class="s1">&#39;Property&#39;</span><span class="p">,</span>
+           <span class="s1">&#39;RegistryError&#39;</span><span class="p">,</span> <span class="s1">&#39;UnknownArchetypeError&#39;</span><span class="p">,</span> <span class="s1">&#39;UnknownComponentError&#39;</span><span class="p">,</span>
+           <span class="s1">&#39;UnknownEntityError&#39;</span><span class="p">,</span> <span class="s1">&#39;UnknownSystemError&#39;</span><span class="p">,</span> <span class="s1">&#39;add_component&#39;</span><span class="p">,</span>
+           <span class="s1">&#39;add_components&#39;</span><span class="p">,</span> <span class="s1">&#39;add_system&#39;</span><span class="p">,</span> <span class="s1">&#39;add_system_to_domain&#39;</span><span class="p">,</span>
+           <span class="s1">&#39;add_to_archetype&#39;</span><span class="p">,</span> <span class="s1">&#39;cid_of_comp&#39;</span><span class="p">,</span> <span class="s1">&#39;cids_of_eid&#39;</span><span class="p">,</span>
+           <span class="s1">&#39;clear_properties&#39;</span><span class="p">,</span> <span class="s1">&#39;comp_of_eid&#39;</span><span class="p">,</span> <span class="s1">&#39;comps_of_archetype&#39;</span><span class="p">,</span>
+           <span class="s1">&#39;comps_of_eid&#39;</span><span class="p">,</span> <span class="s1">&#39;create_archetype&#39;</span><span class="p">,</span> <span class="s1">&#39;create_entity&#39;</span><span class="p">,</span> <span class="s1">&#39;eid_has&#39;</span><span class="p">,</span>
+           <span class="s1">&#39;eid_of_comp&#39;</span><span class="p">,</span> <span class="s1">&#39;eids_by_cids&#39;</span><span class="p">,</span> <span class="s1">&#39;eids_by_property&#39;</span><span class="p">,</span> <span class="s1">&#39;has&#39;</span><span class="p">,</span>
+           <span class="s1">&#39;has_property&#39;</span><span class="p">,</span> <span class="s1">&#39;healthcheck&#39;</span><span class="p">,</span> <span class="s1">&#39;purge_by_property&#39;</span><span class="p">,</span>
+           <span class="s1">&#39;remove_archetype&#39;</span><span class="p">,</span> <span class="s1">&#39;remove_component&#39;</span><span class="p">,</span> <span class="s1">&#39;remove_entity&#39;</span><span class="p">,</span>
+           <span class="s1">&#39;remove_from_archetype&#39;</span><span class="p">,</span> <span class="s1">&#39;remove_property&#39;</span><span class="p">,</span> <span class="s1">&#39;remove_system&#39;</span><span class="p">,</span>
+           <span class="s1">&#39;remove_system_from_domain&#39;</span><span class="p">,</span> <span class="s1">&#39;reset&#39;</span><span class="p">,</span> <span class="s1">&#39;run_all_systems&#39;</span><span class="p">,</span>
+           <span class="s1">&#39;run_domain&#39;</span><span class="p">,</span> <span class="s1">&#39;run_system&#39;</span><span class="p">,</span> <span class="s1">&#39;set_properties&#39;</span><span class="p">,</span> <span class="s1">&#39;set_property&#39;</span><span class="p">,</span>
+           <span class="s1">&#39;update_component&#39;</span><span class="p">,]</span>
+
+<span class="nb">type</span> <span class="n">EntityID</span> <span class="o">=</span> <span class="n">Hashable</span>
+<span class="nb">type</span> <span class="n">ComponentID</span> <span class="o">=</span> <span class="n">Hashable</span>
+<span class="nb">type</span> <span class="n">DomainID</span> <span class="o">=</span> <span class="n">Hashable</span>
+<span class="nb">type</span> <span class="n">Property</span> <span class="o">=</span> <span class="n">Hashable</span>
+<span class="nb">type</span> <span class="n">Component</span> <span class="o">=</span> <span class="nb">object</span>
+
+<span class="nb">type</span> <span class="n">_EntityComponentsBundle</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">EntityID</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">Component</span><span class="p">]]</span>
+<span class="nb">type</span> <span class="n">_OptionalProperties</span> <span class="o">=</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Property</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span>
+<span class="nb">type</span> <span class="n">_RunSystemResult</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">[</span><span class="n">EntityID</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+
+
+<span class="c1"># The typehinting system can&#39;t work with functions using *args, **kwargs.</span>
+<span class="c1"># This solution comes from https://docs.python.org/3/library/typing.html#annotating-callable-objects</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SystemFunction</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">eid</span><span class="p">:</span> <span class="n">EntityID</span><span class="p">,</span> <span class="o">*</span><span class="n">cids</span><span class="p">:</span> <span class="n">ComponentID</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span> <span class="o">...</span>
+
+
+<span class="n">eidx</span> <span class="o">=</span> <span class="p">{}</span>  <span class="c1"># entity index</span>
+<span class="n">cidx</span> <span class="o">=</span> <span class="p">{}</span>  <span class="c1"># component id index</span>
+<span class="n">sidx</span> <span class="o">=</span> <span class="p">{}</span>  <span class="c1"># system index</span>
+<span class="n">didx</span> <span class="o">=</span> <span class="p">{}</span>  <span class="c1"># domain index</span>
+<span class="n">oidx</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">set</span><span class="p">)</span>  <span class="c1"># object index</span>
+<span class="n">plist</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">set</span><span class="p">)</span>  <span class="c1"># entity property lists</span>
+<span class="n">archetype</span> <span class="o">=</span> <span class="p">{}</span>
+
+
+<div class="viewcode-block" id="UnknownEntityError">
+<a class="viewcode-back" href="../api.html#tinyecs.UnknownEntityError">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">UnknownEntityError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Raised if information from an unknown entity is requested.&quot;&quot;&quot;</span>
+    <span class="k">pass</span></div>
+
+
+
+<div class="viewcode-block" id="UnknownComponentError">
+<a class="viewcode-back" href="../api.html#tinyecs.UnknownComponentError">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">UnknownComponentError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Raised if an unknown component is requested.&quot;&quot;&quot;</span>
+    <span class="k">pass</span></div>
+
+
+
+<div class="viewcode-block" id="UnknownSystemError">
+<a class="viewcode-back" href="../api.html#tinyecs.UnknownSystemError">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">UnknownSystemError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Raised if an unknown system is requested.&quot;&quot;&quot;</span>
+    <span class="k">pass</span></div>
+
+
+
+<div class="viewcode-block" id="UnknownArchetypeError">
+<a class="viewcode-back" href="../api.html#tinyecs.UnknownArchetypeError">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">UnknownArchetypeError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Raised if an unknown archetype is requested.&quot;&quot;&quot;</span>
+    <span class="k">pass</span></div>
+
+
+
+<div class="viewcode-block" id="RegistryError">
+<a class="viewcode-back" href="../api.html#tinyecs.RegistryError">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RegistryError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Raised if an inconsistency is found in the internal ecs registry.</span>
+
+<span class="sd">    :param error: The actual error message</span>
+<span class="sd">    :param eid: The entity ID of the defective registry entry</span>
+<span class="sd">    :param cid: The component ID of the defective registry entry</span>
+<span class="sd">    :param component: The component object of the defective registry entry</span>
+<span class="sd">    :param eid: The properties of the defective registry entry</span>
+
+<span class="sd">    Contains an error message and the registry objects that have been</span>
+<span class="sd">    identified as inconsistent.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">error</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">eid</span><span class="p">,</span> <span class="n">cid</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">other</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">properties</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">error</span> <span class="o">=</span> <span class="n">error</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">eid</span> <span class="o">=</span> <span class="n">eid</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cid</span> <span class="o">=</span> <span class="n">cid</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">component</span> <span class="o">=</span> <span class="n">component</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">other</span> <span class="o">=</span> <span class="n">other</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">properties</span> <span class="o">=</span> <span class="n">properties</span></div>
+
+
+
+<div class="viewcode-block" id="reset">
+<a class="viewcode-back" href="../api.html#tinyecs.reset">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">reset</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Remove everything registered in the ECS.</span>
+
+<span class="sd">    Use this to clear everything, e.g. before a new game or when restarting a</span>
+<span class="sd">    game state.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">eidx</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+    <span class="n">cidx</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+    <span class="n">sidx</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+    <span class="n">didx</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+    <span class="n">oidx</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+    <span class="n">plist</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+    <span class="n">archetype</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="healthcheck">
+<a class="viewcode-back" href="../api.html#tinyecs.healthcheck">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">healthcheck</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Perform a health check on the registry.</span>
+
+<span class="sd">    :returns: True if successful, RegistryError exception otherwise.</span>
+<span class="sd">    :raises RegistryError: If inconsistencies are found in the registry.</span>
+
+<span class="sd">    This function checks if the cross references between the entity index and</span>
+<span class="sd">    the component index are still bi-directional.</span>
+
+<span class="sd">    .. note:: This function is performance heavy and not designed to use in a</span>
+<span class="sd">        system. It&#39;s intended for debugging purposes only, e.g. after setting a</span>
+<span class="sd">        breakpoint.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">for</span> <span class="n">eid</span> <span class="ow">in</span> <span class="n">eidx</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">cid</span> <span class="ow">in</span> <span class="n">eidx</span><span class="p">[</span><span class="n">eid</span><span class="p">]:</span>
+            <span class="k">if</span> <span class="n">cid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">cidx</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">RegistryError</span><span class="p">(</span><span class="s1">&#39;Component in eidx is missing in cidx&#39;</span><span class="p">,</span> <span class="n">eid</span><span class="o">=</span><span class="n">eid</span><span class="p">,</span> <span class="n">cid</span><span class="o">=</span><span class="n">cid</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="n">eidx</span><span class="p">[</span><span class="n">eid</span><span class="p">][</span><span class="n">cid</span><span class="p">])</span>
+            <span class="k">if</span> <span class="n">eid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">cidx</span><span class="p">[</span><span class="n">cid</span><span class="p">]:</span>
+                <span class="k">raise</span> <span class="n">RegistryError</span><span class="p">(</span><span class="s1">&#39;Entity in eidx is missing in cidx component&#39;</span><span class="p">,</span> <span class="n">eid</span><span class="o">=</span><span class="n">eid</span><span class="p">,</span> <span class="n">cid</span><span class="o">=</span><span class="n">cid</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="n">eidx</span><span class="p">[</span><span class="n">eid</span><span class="p">][</span><span class="n">cid</span><span class="p">])</span>
+            <span class="k">if</span> <span class="n">eidx</span><span class="p">[</span><span class="n">eid</span><span class="p">][</span><span class="n">cid</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">cidx</span><span class="p">[</span><span class="n">cid</span><span class="p">][</span><span class="n">eid</span><span class="p">]:</span>
+                <span class="k">raise</span> <span class="n">RegistryError</span><span class="p">(</span><span class="s1">&#39;Component object differs between eidx and cidx&#39;</span><span class="p">,</span> <span class="n">eid</span><span class="o">=</span><span class="n">eid</span><span class="p">,</span> <span class="n">cid</span><span class="o">=</span><span class="n">cid</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="n">eidx</span><span class="p">[</span><span class="n">eid</span><span class="p">][</span><span class="n">cid</span><span class="p">],</span> <span class="n">other</span><span class="o">=</span><span class="n">cidx</span><span class="p">[</span><span class="n">cid</span><span class="p">][</span><span class="n">eid</span><span class="p">])</span>
+    <span class="k">for</span> <span class="n">cid</span> <span class="ow">in</span> <span class="n">cidx</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">eid</span> <span class="ow">in</span> <span class="n">cidx</span><span class="p">[</span><span class="n">cid</span><span class="p">]:</span>
+            <span class="k">if</span> <span class="n">eid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">eidx</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">RegistryError</span><span class="p">(</span><span class="s1">&#39;Entity in cidx is missing in eidx&#39;</span><span class="p">,</span> <span class="n">eid</span><span class="o">=</span><span class="n">eid</span><span class="p">,</span> <span class="n">cid</span><span class="o">=</span><span class="n">cid</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="n">cidx</span><span class="p">[</span><span class="n">cid</span><span class="p">][</span><span class="n">eid</span><span class="p">])</span>
+            <span class="k">if</span> <span class="n">cid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">eidx</span><span class="p">[</span><span class="n">eid</span><span class="p">]:</span>
+                <span class="k">raise</span> <span class="n">RegistryError</span><span class="p">(</span><span class="s1">&#39;Component in cidx is missing in eidx&#39;</span><span class="p">,</span> <span class="n">eid</span><span class="o">=</span><span class="n">eid</span><span class="p">,</span> <span class="n">cid</span><span class="o">=</span><span class="n">cid</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="n">cidx</span><span class="p">[</span><span class="n">cid</span><span class="p">][</span><span class="n">eid</span><span class="p">])</span>
+    <span class="k">for</span> <span class="n">eid</span> <span class="ow">in</span> <span class="n">plist</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">eid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">eidx</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">RegistryError</span><span class="p">(</span><span class="s1">&#39;Unknown entity in property list&#39;</span><span class="p">,</span> <span class="n">eid</span><span class="o">=</span><span class="n">eid</span><span class="p">,</span> <span class="n">properties</span><span class="o">=</span><span class="n">plist</span><span class="p">[</span><span class="n">eid</span><span class="p">])</span>
+        <span class="o">...</span>  <span class="c1"># FIXME</span>
+
+    <span class="k">return</span> <span class="kc">True</span></div>
+
+
+
+<div class="viewcode-block" id="create_entity">
+<a class="viewcode-back" href="../api.html#tinyecs.create_entity">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_entity</span><span class="p">(</span><span class="n">tag</span><span class="p">:</span> <span class="n">EntityID</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                  <span class="n">components</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">ComponentID</span><span class="p">,</span> <span class="n">Component</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                  <span class="n">properties</span><span class="p">:</span> <span class="n">_OptionalProperties</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">EntityID</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Create a new entity.</span>
+
+<span class="sd">    :param tag: an optional ID for the entity, e.g. &quot;player&quot; if no tag is passed, a uuid is generated</span>
+<span class="sd">    :param components: A dict with component IDs as keys and components as values (see add_component)</span>
+<span class="sd">    :param properties: An iterable of properties</span>
+<span class="sd">    :return: The entity ID.  Same as given if one is passed, otherwise a uuid4</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">eid</span> <span class="o">=</span> <span class="n">tag</span> <span class="k">if</span> <span class="n">tag</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">uuid4</span><span class="p">())</span>
+    <span class="k">if</span> <span class="n">eid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">eidx</span><span class="p">:</span>
+        <span class="n">eidx</span><span class="p">[</span><span class="n">eid</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="c1"># Add optionally passed components</span>
+    <span class="k">if</span> <span class="n">components</span><span class="p">:</span>
+        <span class="n">add_components</span><span class="p">(</span><span class="n">eid</span><span class="p">,</span> <span class="n">components</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">properties</span><span class="p">:</span>
+        <span class="n">set_properties</span><span class="p">(</span><span class="n">eid</span><span class="p">,</span> <span class="n">properties</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">eid</span></div>
+
+
+
+<div class="viewcode-block" id="remove_entity">
+<a class="viewcode-back" href="../api.html#tinyecs.remove_entity">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">remove_entity</span><span class="p">(</span><span class="n">eid</span><span class="p">:</span> <span class="n">EntityID</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Remove an entity from the system.</span>
+
+<span class="sd">    :param eid: The entity ID</span>
+<span class="sd">    :returns: None</span>
+
+<span class="sd">    Removes all bindings to components and the entity_id itself from the</span>
+<span class="sd">    registry.</span>
+
+<span class="sd">    .. note:: Non-existent entity_ids will be silently ignored.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="c1"># Ignore unknown eids, since we&#39;re removing anyways</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">cids</span> <span class="o">=</span> <span class="n">eidx</span><span class="p">[</span><span class="n">eid</span><span class="p">]</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span>
+    <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">remove_component</span><span class="p">(</span><span class="n">eid</span><span class="p">,</span> <span class="o">*</span><span class="n">cids</span><span class="p">)</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">del</span> <span class="n">plist</span><span class="p">[</span><span class="n">eid</span><span class="p">]</span>
+    <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">remove_from_archetype</span><span class="p">(</span><span class="n">eid</span><span class="p">)</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">del</span> <span class="n">eidx</span><span class="p">[</span><span class="n">eid</span><span class="p">]</span>
+    <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+        <span class="k">pass</span></div>
+
+
+
+<div class="viewcode-block" id="add_component">
+<a class="viewcode-back" href="../api.html#tinyecs.add_component">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_component</span><span class="p">(</span><span class="n">eid</span><span class="p">:</span> <span class="n">EntityID</span><span class="p">,</span> <span class="n">cid</span><span class="p">:</span> <span class="n">ComponentID</span><span class="p">,</span> <span class="n">comp</span><span class="p">:</span> <span class="n">Component</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ComponentID</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Add a component to the registry.</span>
+
+<span class="sd">    :param eid: The entity id to add the component to</span>
+<span class="sd">    :param cid: An identifier for the component This will be used to assign systems to entities</span>
+<span class="sd">    :param comp: The actual data object A comp can be anything that holds data, just a string, e.g. a name, a SimpleNamespace, a dataclass, ...</span>
+<span class="sd">    :return: The `cid` that was put in as an argument.</span>
+<span class="sd">    :raises UnknownEntityError: If the `eid` doesn&#39;t exist in the registry.</span>
+
+<span class="sd">    .. note:: Technically, there is no reason a comp object couldn&#39;t</span>
+<span class="sd">        have methods, but by concept, functionality is reserved for the System</span>
+<span class="sd">        working on the components, not the component itself.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">if</span> <span class="n">eid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">eidx</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">UnknownEntityError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Entity </span><span class="si">{</span><span class="n">eid</span><span class="si">}</span><span class="s1"> is not registered&#39;</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">cid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">cidx</span><span class="p">:</span>
+        <span class="n">cidx</span><span class="p">[</span><span class="n">cid</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="c1"># Make sure, when replacing a component, the the old one is removed from</span>
+    <span class="c1"># oidx for this entity.</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">old_comp</span> <span class="o">=</span> <span class="nb">id</span><span class="p">(</span><span class="n">eidx</span><span class="p">[</span><span class="n">eid</span><span class="p">][</span><span class="n">cid</span><span class="p">])</span>
+        <span class="n">oidx</span><span class="p">[</span><span class="n">old_comp</span><span class="p">]</span><span class="o">.</span><span class="n">discard</span><span class="p">(</span><span class="n">eid</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">oidx</span><span class="p">[</span><span class="n">old_comp</span><span class="p">]:</span>
+            <span class="k">del</span> <span class="n">oidx</span><span class="p">[</span><span class="n">old_comp</span><span class="p">]</span>
+    <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">cidx</span><span class="p">[</span><span class="n">cid</span><span class="p">][</span><span class="n">eid</span><span class="p">]</span> <span class="o">=</span> <span class="n">comp</span>
+    <span class="n">eidx</span><span class="p">[</span><span class="n">eid</span><span class="p">][</span><span class="n">cid</span><span class="p">]</span> <span class="o">=</span> <span class="n">comp</span>
+    <span class="n">oidx</span><span class="p">[</span><span class="nb">id</span><span class="p">(</span><span class="n">comp</span><span class="p">)]</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">eid</span><span class="p">)</span>
+
+    <span class="n">add_to_archetype</span><span class="p">(</span><span class="n">eid</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">cid</span></div>
+
+
+
+<span class="n">update_component</span> <span class="o">=</span> <span class="n">add_component</span>
+
+
+<div class="viewcode-block" id="add_components">
+<a class="viewcode-back" href="../api.html#tinyecs.add_components">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_components</span><span class="p">(</span><span class="n">eid</span><span class="p">:</span> <span class="n">EntityID</span><span class="p">,</span> <span class="n">components</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">ComponentID</span><span class="p">,</span> <span class="n">Component</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">ComponentID</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A convenience wrapper around add_component.</span>
+
+<span class="sd">    :param components: A dict with component IDs as keys and components as values (see add_component)</span>
+<span class="sd">    :return: None</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">return</span> <span class="p">[</span><span class="n">add_component</span><span class="p">(</span><span class="n">eid</span><span class="p">,</span> <span class="n">cid</span><span class="p">,</span> <span class="n">comp</span><span class="p">)</span> <span class="k">for</span> <span class="n">cid</span><span class="p">,</span> <span class="n">comp</span> <span class="ow">in</span> <span class="n">components</span><span class="o">.</span><span class="n">items</span><span class="p">()]</span></div>
+
+
+
+<div class="viewcode-block" id="remove_component">
+<a class="viewcode-back" href="../api.html#tinyecs.remove_component">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">remove_component</span><span class="p">(</span><span class="n">eid</span><span class="p">:</span> <span class="n">EntityID</span><span class="p">,</span> <span class="o">*</span><span class="n">cids</span><span class="p">:</span> <span class="n">ComponentID</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Remove one or more components from an entity.</span>
+
+<span class="sd">    :param eid: The entity to remove the component from</span>
+<span class="sd">    :param cids: The component ids to remove</span>
+<span class="sd">    :return: None</span>
+
+<span class="sd">    If the component has a shutdown\_ attribute, it is assumed to be a list of</span>
+<span class="sd">    zero parameter functions to be called in order.</span>
+
+<span class="sd">    .. note:: If the entity no longer exists, the error is silently ignored.</span>
+
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">for</span> <span class="n">cid</span> <span class="ow">in</span> <span class="n">cids</span><span class="p">:</span>
+        <span class="n">remove_from_archetype</span><span class="p">(</span><span class="n">eid</span><span class="p">,</span> <span class="n">cid</span><span class="p">)</span>
+
+        <span class="c1"># Ignore unknown cids or eids since we&#39;re removing anyways</span>
+        <span class="c1"># Also, no need to try each on their own</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">obj</span> <span class="o">=</span> <span class="n">cidx</span><span class="p">[</span><span class="n">cid</span><span class="p">][</span><span class="n">eid</span><span class="p">]</span>
+            <span class="n">obj_id</span> <span class="o">=</span> <span class="nb">id</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+            <span class="k">del</span> <span class="n">cidx</span><span class="p">[</span><span class="n">cid</span><span class="p">][</span><span class="n">eid</span><span class="p">]</span>
+            <span class="k">del</span> <span class="n">eidx</span><span class="p">[</span><span class="n">eid</span><span class="p">][</span><span class="n">cid</span><span class="p">]</span>
+            <span class="n">oidx</span><span class="p">[</span><span class="n">obj_id</span><span class="p">]</span><span class="o">.</span><span class="n">discard</span><span class="p">(</span><span class="n">eid</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">oidx</span><span class="p">[</span><span class="n">obj_id</span><span class="p">]:</span>
+                <span class="k">del</span> <span class="n">oidx</span><span class="p">[</span><span class="nb">id</span><span class="p">(</span><span class="n">obj</span><span class="p">)]</span>
+        <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s1">&#39;shutdown_&#39;</span><span class="p">):</span>
+                <span class="n">obj</span><span class="o">.</span><span class="n">shutdown_</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="add_system">
+<a class="viewcode-back" href="../api.html#tinyecs.add_system">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_system</span><span class="p">(</span><span class="n">fn</span><span class="p">:</span> <span class="n">SystemFunction</span><span class="p">,</span> <span class="o">*</span><span class="n">cids</span><span class="p">:</span> <span class="n">ComponentID</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Add a system for the specifiied cids.</span>
+
+<span class="sd">    :param fn: The system function</span>
+<span class="sd">    :param cids: The component ids that are required for this system</span>
+<span class="sd">    :return: None</span>
+
+<span class="sd">    The prototype for the function is::</span>
+
+<span class="sd">        fn(delta_time, eid, *comps)</span>
+
+<span class="sd">    where delta_time is e.g. the miliseconds from a pygame tick.  eid is the id</span>
+<span class="sd">    of the entity that matches, and \*comps are all requested components for</span>
+<span class="sd">    this specific entity.</span>
+
+<span class="sd">    This function is called for every entity that matches all specified</span>
+<span class="sd">    component ids.</span>
+
+<span class="sd">    .. note:: Registering a system automatically creates an `archetype` from the given `cids`</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">create_archetype</span><span class="p">(</span><span class="o">*</span><span class="n">cids</span><span class="p">)</span>
+    <span class="n">sidx</span><span class="p">[</span><span class="n">fn</span><span class="p">]</span> <span class="o">=</span> <span class="n">cids</span></div>
+
+
+
+<div class="viewcode-block" id="remove_system">
+<a class="viewcode-back" href="../api.html#tinyecs.remove_system">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">remove_system</span><span class="p">(</span><span class="n">fn</span><span class="p">:</span> <span class="n">SystemFunction</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Remove the given function from the registry.</span>
+
+<span class="sd">    :param fn: The system function</span>
+<span class="sd">    :return: None</span>
+
+<span class="sd">    Remove the match for this function from the registry</span>
+
+<span class="sd">    .. note:: In contrast to `add_system`, an existing `archetype` is not automatically removed.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">for</span> <span class="n">domain</span> <span class="ow">in</span> <span class="n">didx</span><span class="p">:</span>
+        <span class="n">remove_system_from_domain</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="n">fn</span><span class="p">)</span>
+
+    <span class="c1"># Ignore unregistered systems, since we&#39;re removing anyways</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">del</span> <span class="n">sidx</span><span class="p">[</span><span class="n">fn</span><span class="p">]</span>
+    <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+        <span class="k">pass</span></div>
+
+
+
+<div class="viewcode-block" id="add_system_to_domain">
+<a class="viewcode-back" href="../api.html#tinyecs.add_system_to_domain">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_system_to_domain</span><span class="p">(</span><span class="n">domain</span><span class="p">:</span> <span class="n">DomainID</span><span class="p">,</span> <span class="n">system</span><span class="p">:</span> <span class="n">SystemFunction</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Create or extend a domain with the given system.</span>
+
+<span class="sd">    :param system: The system function</span>
+<span class="sd">    :return: None</span>
+
+<span class="sd">    Domains are collections of systems that can run with a single function</span>
+<span class="sd">    call run_domain.</span>
+
+<span class="sd">    .. important:: The system must first be registered with add_system.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">if</span> <span class="n">domain</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">didx</span><span class="p">:</span>
+        <span class="n">didx</span><span class="p">[</span><span class="n">domain</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">system</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">sidx</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">UnknownSystemError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;system </span><span class="si">{</span><span class="n">system</span><span class="si">}</span><span class="s1"> is not registered&#39;</span><span class="p">)</span>
+    <span class="n">didx</span><span class="p">[</span><span class="n">domain</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">system</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="remove_system_from_domain">
+<a class="viewcode-back" href="../api.html#tinyecs.remove_system_from_domain">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">remove_system_from_domain</span><span class="p">(</span><span class="n">domain</span><span class="p">:</span> <span class="n">DomainID</span><span class="p">,</span> <span class="n">system</span><span class="p">:</span> <span class="n">SystemFunction</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Remove a registered system from the given domain.</span>
+
+<span class="sd">    :param system: The system function</span>
+<span class="sd">    :return: None</span>
+
+<span class="sd">    .. note:: If the system is not in the domain, the error is silently ignored.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">if</span> <span class="n">domain</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">didx</span><span class="p">:</span>
+        <span class="k">return</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">didx</span><span class="p">[</span><span class="n">domain</span><span class="p">]</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">system</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+        <span class="k">pass</span></div>
+
+
+
+<div class="viewcode-block" id="has">
+<a class="viewcode-back" href="../api.html#tinyecs.has">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">has</span><span class="p">(</span><span class="n">eid</span><span class="p">:</span> <span class="n">EntityID</span><span class="p">,</span> <span class="n">has_properties</span><span class="p">:</span> <span class="n">_OptionalProperties</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Check if the given eid is valid.</span>
+
+<span class="sd">    :param eid: The entity to verify</span>
+<span class="sd">    :param has_properties: Optional set of required properties</span>
+<span class="sd">    :return: True if the eid is valid</span>
+
+<span class="sd">    .. note:: There is no reason to not use `eid in tinyecs.eidx`.  This is</span>
+<span class="sd">        just for people who prefer a functional interface.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">if</span> <span class="n">has_properties</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">eid</span> <span class="ow">in</span> <span class="n">eidx</span>
+
+    <span class="n">property_filter</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">has_properties</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">eid</span> <span class="ow">in</span> <span class="n">eidx</span> <span class="ow">and</span> <span class="n">property_filter</span> <span class="o">&lt;=</span> <span class="n">plist</span><span class="p">[</span><span class="n">eid</span><span class="p">]</span></div>
+
+
+
+<div class="viewcode-block" id="eid_has">
+<a class="viewcode-back" href="../api.html#tinyecs.eid_has">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">eid_has</span><span class="p">(</span><span class="n">eid</span><span class="p">:</span> <span class="n">EntityID</span><span class="p">,</span> <span class="o">*</span><span class="n">cids</span><span class="p">:</span> <span class="n">ComponentID</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Check if entity eid has all listed cids.</span>
+
+<span class="sd">    :param cids: All component ids that need to match</span>
+<span class="sd">    :return: True if all given cids are available for the specified eid</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">e</span> <span class="o">=</span> <span class="n">eidx</span><span class="p">[</span><span class="n">eid</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">cid</span> <span class="ow">in</span> <span class="n">cids</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">cid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">e</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="k">return</span> <span class="kc">True</span></div>
+
+
+
+<div class="viewcode-block" id="eids_by_cids">
+<a class="viewcode-back" href="../api.html#tinyecs.eids_by_cids">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">eids_by_cids</span><span class="p">(</span><span class="o">*</span><span class="n">cids</span><span class="p">:</span> <span class="n">ComponentID</span><span class="p">,</span> <span class="n">has_properties</span><span class="p">:</span> <span class="n">_OptionalProperties</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">EntityID</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">Component</span><span class="p">]]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Get eids that match all specified cids.</span>
+
+<span class="sd">    :param cids: All component ids that need to match</span>
+<span class="sd">    :param as_properties: Optional set/tuple/list of required properties</span>
+<span class="sd">    :return: A list of tuples of entity IDs and components</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">res</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">at</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">cids</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">at</span> <span class="ow">in</span> <span class="n">archetype</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">comps_of_archetype</span><span class="p">(</span><span class="o">*</span><span class="n">cids</span><span class="p">,</span> <span class="n">has_properties</span><span class="o">=</span><span class="n">has_properties</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">has_properties</span><span class="p">:</span>
+        <span class="n">property_filter</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">has_properties</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">e</span><span class="p">,</span> <span class="n">have_comps</span> <span class="ow">in</span> <span class="n">eidx</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">has_properties</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">property_filter</span> <span class="o">&lt;=</span> <span class="n">plist</span><span class="p">[</span><span class="n">e</span><span class="p">]:</span>
+            <span class="k">continue</span>
+
+        <span class="n">comps</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cids</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">have_comps</span><span class="p">:</span>
+                <span class="n">comps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">have_comps</span><span class="p">[</span><span class="n">c</span><span class="p">])</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">break</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">res</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">e</span><span class="p">,</span> <span class="n">comps</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">res</span></div>
+
+
+
+<div class="viewcode-block" id="cids_of_eid">
+<a class="viewcode-back" href="../api.html#tinyecs.cids_of_eid">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">cids_of_eid</span><span class="p">(</span><span class="n">eid</span><span class="p">:</span> <span class="n">EntityID</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">ComponentID</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the list of component IDs of the specified entity.</span>
+
+<span class="sd">    :param eid: The entity ID</span>
+<span class="sd">    :return: List of component IDs of this entity</span>
+<span class="sd">    :raises UnknownEntityError: If the entity is not registered (anymore).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">if</span> <span class="n">eid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">eidx</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">UnknownEntityError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Entity </span><span class="si">{</span><span class="n">eid</span><span class="si">}</span><span class="s1"> is not registered&#39;</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">eidx</span><span class="p">[</span><span class="n">eid</span><span class="p">]</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span></div>
+
+
+
+<div class="viewcode-block" id="comps_of_eid">
+<a class="viewcode-back" href="../api.html#tinyecs.comps_of_eid">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">comps_of_eid</span><span class="p">(</span><span class="n">eid</span><span class="p">:</span> <span class="n">EntityID</span><span class="p">,</span> <span class="o">*</span><span class="n">cids</span><span class="p">:</span> <span class="n">ComponentID</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Component</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Get components from the eid for the specified cids.</span>
+
+<span class="sd">    :param eid: the entity id from which to get the components</span>
+<span class="sd">    :param cids: the list of components to fetch</span>
+<span class="sd">    :return: The (filtered) components of eid</span>
+<span class="sd">    :raises UnknownEntityError: If the entity is not registered (anymore).</span>
+<span class="sd">    :raises UnknownComponentError: If the passed component couldn&#39;t be found.</span>
+
+<span class="sd">    While cids_of_eid gets component IDs, this function now gets the actual</span>
+<span class="sd">    components containing the data.</span>
+
+<span class="sd">    .. note:: If cids is empty or None, returns all components of eid.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">if</span> <span class="n">eid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">eidx</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">UnknownEntityError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Entity </span><span class="si">{</span><span class="n">eid</span><span class="si">}</span><span class="s1"> is not registered&#39;</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">cids</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">eidx</span><span class="p">[</span><span class="n">eid</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">eidx</span><span class="p">[</span><span class="n">eid</span><span class="p">][</span><span class="n">cid</span><span class="p">]</span> <span class="k">for</span> <span class="n">cid</span> <span class="ow">in</span> <span class="n">cids</span><span class="p">]</span>
+    <span class="k">except</span> <span class="ne">KeyError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">UnknownComponentError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Component </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s1"> not registered with entity </span><span class="si">{</span><span class="n">eid</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span></div>
+
+
+
+<div class="viewcode-block" id="comp_of_eid">
+<a class="viewcode-back" href="../api.html#tinyecs.comp_of_eid">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">comp_of_eid</span><span class="p">(</span><span class="n">eid</span><span class="p">:</span> <span class="n">EntityID</span><span class="p">,</span> <span class="n">cid</span><span class="p">:</span> <span class="n">ComponentID</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Component</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Get a single component from an entity.</span>
+
+<span class="sd">    :param eid: The entity id from which to get the component</span>
+<span class="sd">    :param cid: The component id to filter for</span>
+<span class="sd">    :return: The requested component of the given entity ID</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">return</span> <span class="n">comps_of_eid</span><span class="p">(</span><span class="n">eid</span><span class="p">,</span> <span class="n">cid</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span></div>
+
+
+
+<div class="viewcode-block" id="eid_of_comp">
+<a class="viewcode-back" href="../api.html#tinyecs.eid_of_comp">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">eid_of_comp</span><span class="p">(</span><span class="n">comp</span><span class="p">:</span> <span class="n">Component</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">(</span><span class="n">EntityID</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Find the entity id for object comp.</span>
+
+<span class="sd">    :param comp: The component to find the entity of</span>
+<span class="sd">    :return: The entity_id the given component belongs to</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">return</span> <span class="n">oidx</span><span class="p">[</span><span class="nb">id</span><span class="p">(</span><span class="n">comp</span><span class="p">)]</span></div>
+
+
+
+<div class="viewcode-block" id="cid_of_comp">
+<a class="viewcode-back" href="../api.html#tinyecs.cid_of_comp">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">cid_of_comp</span><span class="p">(</span><span class="n">eid</span><span class="p">:</span> <span class="n">EntityID</span><span class="p">,</span> <span class="n">comp</span><span class="p">:</span> <span class="n">Component</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ComponentID</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Get the cid of a component.</span>
+
+<span class="sd">    :param eid: The entity ID</span>
+<span class="sd">    :param comp: The component to identify</span>
+<span class="sd">    :return: The cid that the given component was added under.</span>
+<span class="sd">    :raises UnknownEntityError: If the entity is not registered (anymore).</span>
+<span class="sd">    :raises UnknownComponentError: If the passed component couldn&#39;t be found.</span>
+
+<span class="sd">    A system only receives an actual component, but cannot know under which</span>
+<span class="sd">    name this was targetted.  This function searches the cid of the given</span>
+<span class="sd">    component.</span>
+
+<span class="sd">    .. note:: This is a relatively expensive operation, but since it will</span>
+<span class="sd">        mostly be used to clean up old connections between entities, it should</span>
+<span class="sd">        be a one-shot and worth the price.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">has</span><span class="p">(</span><span class="n">eid</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">UnknownEntityError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Entity </span><span class="si">{</span><span class="n">eid</span><span class="si">}</span><span class="s1"> is not registered&#39;</span><span class="p">)</span>
+
+    <span class="n">cids</span> <span class="o">=</span> <span class="n">cids_of_eid</span><span class="p">(</span><span class="n">eid</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">cid</span> <span class="ow">in</span> <span class="n">cids</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">eidx</span><span class="p">[</span><span class="n">eid</span><span class="p">][</span><span class="n">cid</span><span class="p">]</span> <span class="ow">is</span> <span class="n">comp</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">cid</span>
+
+    <span class="k">raise</span> <span class="n">UnknownComponentError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Component </span><span class="si">{</span><span class="n">comp</span><span class="si">}</span><span class="s1"> not found in entity </span><span class="si">{</span><span class="n">eid</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_create_call_list</span><span class="p">(</span><span class="n">cids</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">ComponentID</span><span class="p">],</span>
+                      <span class="n">has_properties</span><span class="p">:</span> <span class="n">_OptionalProperties</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">EntityID</span><span class="p">,</span> <span class="n">Component</span><span class="p">]]:</span>
+    <span class="n">at</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">cids</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">at</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">archetype</span><span class="p">:</span>
+        <span class="n">create_archetype</span><span class="p">(</span><span class="o">*</span><span class="n">cids</span><span class="p">)</span>
+
+    <span class="n">adict</span> <span class="o">=</span> <span class="n">archetype</span><span class="p">[</span><span class="n">at</span><span class="p">]</span>
+    <span class="c1"># need to get call_list upfront, since kill_system could modify the dict</span>
+    <span class="c1"># Also: not running in the if clause is vastly faster than checking an</span>
+    <span class="c1"># empty set.</span>
+    <span class="k">if</span> <span class="n">has_properties</span><span class="p">:</span>
+        <span class="n">property_filter</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">has_properties</span><span class="p">)</span>
+        <span class="n">call_list</span> <span class="o">=</span> <span class="p">[(</span><span class="n">eid</span><span class="p">,</span> <span class="o">*</span><span class="n">parms</span><span class="p">)</span> <span class="k">for</span> <span class="n">eid</span><span class="p">,</span> <span class="n">parms</span> <span class="ow">in</span> <span class="n">adict</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+                     <span class="k">if</span> <span class="n">property_filter</span> <span class="o">&lt;=</span> <span class="n">plist</span><span class="p">[</span><span class="n">eid</span><span class="p">]]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">call_list</span> <span class="o">=</span> <span class="p">[(</span><span class="n">eid</span><span class="p">,</span> <span class="o">*</span><span class="n">parms</span><span class="p">)</span> <span class="k">for</span> <span class="n">eid</span><span class="p">,</span> <span class="n">parms</span> <span class="ow">in</span> <span class="n">adict</span><span class="o">.</span><span class="n">items</span><span class="p">()]</span>
+    <span class="k">return</span> <span class="n">call_list</span>
+
+
+<div class="viewcode-block" id="run_system">
+<a class="viewcode-back" href="../api.html#tinyecs.run_system">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_system</span><span class="p">(</span><span class="n">dt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+               <span class="n">fn</span><span class="p">:</span> <span class="n">SystemFunction</span><span class="p">,</span>
+               <span class="o">*</span><span class="n">cids</span><span class="p">:</span> <span class="n">ComponentID</span><span class="p">,</span>
+               <span class="n">has_properties</span><span class="p">:</span> <span class="n">_OptionalProperties</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+               <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">_RunSystemResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run the system for the matching cids.</span>
+
+<span class="sd">    :param dt: delta time since the last frame (miliseconds)</span>
+<span class="sd">    :param fn: the actual system function</span>
+<span class="sd">    :param cids: the components to run on</span>
+<span class="sd">    :param has_properties: set of required properties</span>
+<span class="sd">    :return: A dictionary with entity IDs as key and the function result as value</span>
+
+<span class="sd">    For every entity that has all the listed components, ``fn`` is run.  The</span>
+<span class="sd">    function prototype of ``fn`` is::</span>
+
+<span class="sd">        def callback(dt: float, eid: EntityID, *comps: Component) -&gt; Any</span>
+
+<span class="sd">    The list can further be narrowed down my filtering for given properties.</span>
+
+<span class="sd">    This function is a direct call.  Alternatively, you can use add_system</span>
+<span class="sd">    combined with run_all_systems or run_domain below.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">call_list</span> <span class="o">=</span> <span class="n">_create_call_list</span><span class="p">(</span><span class="n">cids</span><span class="p">,</span> <span class="n">has_properties</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">eid</span><span class="p">:</span> <span class="n">fn</span><span class="p">(</span><span class="n">dt</span><span class="p">,</span> <span class="n">eid</span><span class="p">,</span> <span class="o">*</span><span class="n">parms</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="k">for</span> <span class="n">eid</span><span class="p">,</span> <span class="o">*</span><span class="n">parms</span> <span class="ow">in</span> <span class="n">call_list</span><span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="run_bulk_system">
+<a class="viewcode-back" href="../api.html#tinyecs.run_bulk_system">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_bulk_system</span><span class="p">(</span><span class="n">dt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                    <span class="n">fn</span><span class="p">:</span> <span class="n">SystemFunction</span><span class="p">,</span>
+                    <span class="o">*</span><span class="n">cids</span><span class="p">:</span> <span class="n">ComponentID</span><span class="p">,</span>
+                    <span class="n">has_properties</span><span class="p">:</span> <span class="n">_OptionalProperties</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                    <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run the bulk system for all entities with matching cids.</span>
+
+<span class="sd">    :param dt: delta time since the last frame (miliseconds)</span>
+<span class="sd">    :param fn: the actual system function</span>
+<span class="sd">    :param cids: the components to run on</span>
+<span class="sd">    :param has_properties: set of required properties</span>
+<span class="sd">    :return: A dictionary with entity IDs as key and the function result as value</span>
+
+<span class="sd">    The fn is called with a list of entity ID and components tuples of all</span>
+<span class="sd">    entities that contain the listed components.  The list can further be</span>
+<span class="sd">    narrowed down my filtering for given properties.</span>
+
+<span class="sd">    ``fn`` is called given a list of ``(EntityID, (components,...))``. In</span>
+<span class="sd">    contrast to ``run_system``, the user is responsible to loop over the list.</span>
+
+<span class="sd">    The prototype of ``fn`` is::</span>
+
+<span class="sd">        def callback(dt: call_list: list[tuple[EntityID, list[Component]]]) -&gt; Any</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">call_list</span> <span class="o">=</span> <span class="n">_create_call_list</span><span class="p">(</span><span class="n">cids</span><span class="p">,</span> <span class="n">has_properties</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">fn</span><span class="p">(</span><span class="n">dt</span><span class="p">,</span> <span class="n">call_list</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="run_all_systems">
+<a class="viewcode-back" href="../api.html#tinyecs.run_all_systems">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_all_systems</span><span class="p">(</span><span class="n">dt</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">SystemFunction</span><span class="p">,</span> <span class="n">_RunSystemResult</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run all registered systems.</span>
+
+<span class="sd">    :param dt: Delta time</span>
+<span class="sd">    :return: A dict of function as key, and the result of run_system as value</span>
+
+<span class="sd">    This calls above run_system for all registered systems with their</span>
+<span class="sd">    appropriate components.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">return</span> <span class="p">{</span><span class="n">fn</span><span class="p">:</span> <span class="n">run_system</span><span class="p">(</span><span class="n">dt</span><span class="p">,</span> <span class="n">fn</span><span class="p">,</span> <span class="o">*</span><span class="n">comps</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">fn</span><span class="p">,</span> <span class="n">comps</span> <span class="ow">in</span> <span class="n">sidx</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span></div>
+
+
+
+<div class="viewcode-block" id="run_domain">
+<a class="viewcode-back" href="../api.html#tinyecs.run_domain">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_domain</span><span class="p">(</span><span class="n">dt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">domain</span><span class="p">:</span> <span class="n">DomainID</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">SystemFunction</span><span class="p">,</span> <span class="n">_RunSystemResult</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run all systems within domain.</span>
+
+<span class="sd">    :param dt: Delta time</span>
+<span class="sd">    :return: A dict of function as key, and the result of run_system as value</span>
+
+<span class="sd">    This is the same as run_all_systems, but limited to a specific domain.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">if</span> <span class="n">domain</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">didx</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{}</span>
+
+    <span class="k">return</span> <span class="p">{</span><span class="n">fn</span><span class="p">:</span> <span class="n">run_system</span><span class="p">(</span><span class="n">dt</span><span class="p">,</span> <span class="n">fn</span><span class="p">,</span> <span class="o">*</span><span class="n">sidx</span><span class="p">[</span><span class="n">fn</span><span class="p">])</span>
+            <span class="k">for</span> <span class="n">fn</span> <span class="ow">in</span> <span class="n">didx</span><span class="p">[</span><span class="n">domain</span><span class="p">]}</span></div>
+
+
+
+<div class="viewcode-block" id="create_archetype">
+<a class="viewcode-back" href="../api.html#tinyecs.create_archetype">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_archetype</span><span class="p">(</span><span class="o">*</span><span class="n">cids</span><span class="p">:</span> <span class="n">ComponentID</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Create an archetype from the provided cids.</span>
+
+<span class="sd">    :param cids: The list of cids that define the archetype.</span>
+<span class="sd">    :return: None</span>
+
+<span class="sd">    An archetype is a fixed combination of components.  Each time a component</span>
+<span class="sd">    is added or removed from an entity, that entity and its components are</span>
+<span class="sd">    added/removed from the archetype.</span>
+
+<span class="sd">    This removes the need to search through all entities for the matching cids</span>
+<span class="sd">    in favour of returning the finished list directly.</span>
+
+<span class="sd">    Since every system is usually run every frame, there are a *lot* of</span>
+<span class="sd">    searches, which is very expensive.</span>
+
+<span class="sd">    The cost to insert/remove an entity into/from the archetype is a rather</span>
+<span class="sd">    small operation that is only done when the entity is changed.</span>
+
+<span class="sd">    .. note:: Archetypes are created automatically as soon as a system runs</span>
+<span class="sd">        for the first time.  Manually creating an archetype is only useful if</span>
+<span class="sd">        a function wishes to work on a set of entities outside the</span>
+<span class="sd">        `run_system` framework.</span>
+
+<span class="sd">    .. important: The order of the given cids is important, since the system relies on it.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">at</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">cids</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">at</span> <span class="ow">in</span> <span class="n">archetype</span><span class="p">:</span>
+        <span class="k">return</span>
+
+    <span class="n">archetype</span><span class="p">[</span><span class="n">at</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">eids_by_cids</span><span class="p">(</span><span class="o">*</span><span class="n">cids</span><span class="p">))</span> <span class="k">if</span> <span class="n">at</span> <span class="k">else</span> <span class="p">{</span><span class="n">eid</span><span class="p">:</span> <span class="p">[]</span> <span class="k">for</span> <span class="n">eid</span> <span class="ow">in</span> <span class="n">eidx</span><span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="remove_archetype">
+<a class="viewcode-back" href="../api.html#tinyecs.remove_archetype">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">remove_archetype</span><span class="p">(</span><span class="n">cids</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">ComponentID</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Remove an archetype from the system. (See `add_archetype`).</span>
+
+<span class="sd">    :param cids: The list of component IDs that construct the archetype.</span>
+<span class="sd">    :return: None</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">at</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">cids</span><span class="p">)</span>
+    <span class="k">del</span> <span class="n">archetype</span><span class="p">[</span><span class="n">at</span><span class="p">]</span></div>
+
+
+
+<div class="viewcode-block" id="add_to_archetype">
+<a class="viewcode-back" href="../api.html#tinyecs.add_to_archetype">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_to_archetype</span><span class="p">(</span><span class="n">eid</span><span class="p">:</span> <span class="n">EntityID</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Make sure, eid is registered with all appropriate archetypes.</span>
+
+<span class="sd">    :param eids: The entity ID to add to the archetype</span>
+
+<span class="sd">    There should be no need to call this function manually.  It&#39;s called</span>
+<span class="sd">    internally, when a new component is added to an entity which makes this</span>
+<span class="sd">    entity belong into an archetype it wasn&#39;t a member of before.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">have_comps</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">cids_of_eid</span><span class="p">(</span><span class="n">eid</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">at</span> <span class="ow">in</span> <span class="n">archetype</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">at</span><span class="p">:</span>
+            <span class="n">archetype</span><span class="p">[</span><span class="n">at</span><span class="p">][</span><span class="n">eid</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">s</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">at</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">s</span> <span class="o">&lt;=</span> <span class="n">have_comps</span><span class="p">:</span>
+                <span class="n">archetype</span><span class="p">[</span><span class="n">at</span><span class="p">][</span><span class="n">eid</span><span class="p">]</span> <span class="o">=</span> <span class="n">comps_of_eid</span><span class="p">(</span><span class="n">eid</span><span class="p">,</span> <span class="o">*</span><span class="n">at</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="remove_from_archetype">
+<a class="viewcode-back" href="../api.html#tinyecs.remove_from_archetype">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">remove_from_archetype</span><span class="p">(</span><span class="n">eid</span><span class="p">:</span> <span class="n">EntityID</span><span class="p">,</span> <span class="n">cid</span><span class="p">:</span> <span class="n">ComponentID</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Make sure, eid is only registered with appropriate archetypes.</span>
+
+<span class="sd">    :param eids: The entity ID to remove from the archetype</span>
+<span class="sd">    :param cid: An optional component ID.</span>
+
+<span class="sd">    There should be no need to call this function manually.  It&#39;s called</span>
+<span class="sd">    internally, when a component is removed from an entity, so that the entity</span>
+<span class="sd">    no longer belongs to that archetype.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">for</span> <span class="n">at</span><span class="p">,</span> <span class="n">adict</span> <span class="ow">in</span> <span class="n">archetype</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">eid</span> <span class="ow">in</span> <span class="n">adict</span> <span class="ow">and</span> <span class="p">(</span><span class="n">cid</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">cid</span> <span class="ow">in</span> <span class="n">at</span><span class="p">):</span>
+            <span class="k">del</span> <span class="n">adict</span><span class="p">[</span><span class="n">eid</span><span class="p">]</span></div>
+
+
+
+<div class="viewcode-block" id="comps_of_archetype">
+<a class="viewcode-back" href="../api.html#tinyecs.comps_of_archetype">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">comps_of_archetype</span><span class="p">(</span><span class="o">*</span><span class="n">cids</span><span class="p">:</span> <span class="n">ComponentID</span><span class="p">,</span> <span class="n">has_properties</span><span class="p">:</span> <span class="n">_OptionalProperties</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">_EntityComponentsBundle</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the given archetype.</span>
+
+<span class="sd">    :param cids: The cids that define the archetype.</span>
+<span class="sd">    :param has_properties: Optional set of required properties</span>
+<span class="sd">    :return: A list of tuples of (eid, components)</span>
+<span class="sd">    :raises UnknownArchetypeError: If the given archetype doesn&#39;t exist.</span>
+
+<span class="sd">    Primarily used internally by `run_system`.</span>
+
+<span class="sd">    Returns a list of tuples consisting of eid and components.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">at</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">cids</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">at</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">archetype</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">UnknownArchetypeError</span>
+
+    <span class="k">if</span> <span class="n">has_properties</span><span class="p">:</span>
+        <span class="n">property_filter</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">has_properties</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">[(</span><span class="n">e</span><span class="p">,</span> <span class="n">comps</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">e</span><span class="p">,</span> <span class="n">comps</span> <span class="ow">in</span> <span class="n">archetype</span><span class="p">[</span><span class="n">at</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">property_filter</span> <span class="o">&lt;=</span> <span class="n">plist</span><span class="p">[</span><span class="n">e</span><span class="p">]]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[(</span><span class="n">e</span><span class="p">,</span> <span class="n">comps</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span><span class="p">,</span> <span class="n">comps</span> <span class="ow">in</span> <span class="n">archetype</span><span class="p">[</span><span class="n">at</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()]</span></div>
+
+
+
+<div class="viewcode-block" id="set_property">
+<a class="viewcode-back" href="../api.html#tinyecs.set_property">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">set_property</span><span class="p">(</span><span class="n">eid</span><span class="p">:</span> <span class="n">EntityID</span><span class="p">,</span> <span class="nb">property</span><span class="p">:</span> <span class="n">Property</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Add a property to the given entity.</span>
+
+<span class="sd">    :param eid: The entity id to add the component to</span>
+<span class="sd">    :param property: A flag or tag that can be filtered, e.g. &#39;is_drawable&#39;</span>
+<span class="sd">    :return: None</span>
+<span class="sd">    :raises UnknownEntityError: If the entity is not registered (anymore).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">if</span> <span class="n">eid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">eidx</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">UnknownEntityError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Entity </span><span class="si">{</span><span class="n">eid</span><span class="si">}</span><span class="s1"> is not registered&#39;</span><span class="p">)</span>
+
+    <span class="n">plist</span><span class="p">[</span><span class="n">eid</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="nb">property</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="set_properties">
+<a class="viewcode-back" href="../api.html#tinyecs.set_properties">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">set_properties</span><span class="p">(</span><span class="n">eid</span><span class="p">:</span> <span class="n">EntityID</span><span class="p">,</span> <span class="n">properties</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Property</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Add a list of properties to the given entity.</span>
+
+<span class="sd">    :param eid: The entity ID to add the properties to.</span>
+<span class="sd">    :param property: The list of properties to add.</span>
+
+<span class="sd">    This is just a convenience wrapper around `set_property`.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">for</span> <span class="n">prop</span> <span class="ow">in</span> <span class="n">properties</span><span class="p">:</span>
+        <span class="n">set_property</span><span class="p">(</span><span class="n">eid</span><span class="p">,</span> <span class="n">prop</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="has_property">
+<a class="viewcode-back" href="../api.html#tinyecs.has_property">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">has_property</span><span class="p">(</span><span class="n">eid</span><span class="p">:</span> <span class="n">EntityID</span><span class="p">,</span> <span class="n">prop</span><span class="p">:</span> <span class="n">Property</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Checks if the given entity has that property.</span>
+
+<span class="sd">    :param eid: The entity id to add the component to</span>
+<span class="sd">    :param property: The property to check for</span>
+<span class="sd">    :return: True if the property is set for the given entity</span>
+<span class="sd">    :raises UnknownEntityError: If the entity is not registered (anymore).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">if</span> <span class="n">eid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">eidx</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">UnknownEntityError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Entity </span><span class="si">{</span><span class="n">eid</span><span class="si">}</span><span class="s1"> is not registered&#39;</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">prop</span> <span class="ow">in</span> <span class="n">plist</span><span class="p">[</span><span class="n">eid</span><span class="p">]</span></div>
+
+
+
+<div class="viewcode-block" id="remove_property">
+<a class="viewcode-back" href="../api.html#tinyecs.remove_property">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">remove_property</span><span class="p">(</span><span class="n">eid</span><span class="p">:</span> <span class="n">EntityID</span><span class="p">,</span> <span class="n">prop</span><span class="p">:</span> <span class="n">Property</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Removes a property from the given entity.</span>
+
+<span class="sd">    :param eid: The entity id to add the component to</span>
+<span class="sd">    :param property: The property to remove</span>
+<span class="sd">    :return: None</span>
+<span class="sd">    :raises UnknownEntityError: If the entity is not registered (anymore).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">if</span> <span class="n">eid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">eidx</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">UnknownEntityError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Entity </span><span class="si">{</span><span class="n">eid</span><span class="si">}</span><span class="s1"> is not registered&#39;</span><span class="p">)</span>
+
+    <span class="n">plist</span><span class="p">[</span><span class="n">eid</span><span class="p">]</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">prop</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="clear_properties">
+<a class="viewcode-back" href="../api.html#tinyecs.clear_properties">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">clear_properties</span><span class="p">(</span><span class="n">eid</span><span class="p">:</span> <span class="n">EntityID</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Removes all properties from the given entity.</span>
+
+<span class="sd">    :param eid: The entity id to add the component to</span>
+<span class="sd">    :return: None</span>
+<span class="sd">    :raises UnknownEntityError: If the entity is not registered (anymore).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">if</span> <span class="n">eid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">eidx</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">UnknownEntityError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Entity </span><span class="si">{</span><span class="n">eid</span><span class="si">}</span><span class="s1"> is not registered&#39;</span><span class="p">)</span>
+
+    <span class="n">plist</span><span class="p">[</span><span class="n">eid</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="eids_by_property">
+<a class="viewcode-back" href="../api.html#tinyecs.eids_by_property">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">eids_by_property</span><span class="p">(</span><span class="o">*</span><span class="n">properties</span><span class="p">:</span> <span class="n">Property</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">EntityID</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Get a list of entities that match all given properties.</span>
+
+<span class="sd">    :param properties: All properties that need to match</span>
+<span class="sd">    :return: Entities matching the given properties</span>
+
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">property_filter</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">properties</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="p">[</span><span class="n">eid</span> <span class="k">for</span> <span class="n">eid</span><span class="p">,</span> <span class="n">props</span> <span class="ow">in</span> <span class="n">plist</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">property_filter</span> <span class="o">&lt;=</span> <span class="n">props</span><span class="p">]</span></div>
+
+
+
+<div class="viewcode-block" id="purge_by_property">
+<a class="viewcode-back" href="../api.html#tinyecs.purge_by_property">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">purge_by_property</span><span class="p">(</span><span class="o">*</span><span class="n">properties</span><span class="p">:</span> <span class="n">Property</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Purge entities that match all given properties.</span>
+
+<span class="sd">    :param properties: All properties that need to match</span>
+
+<span class="sd">    This is useful to clean up all entities belonging to a sub state without</span>
+<span class="sd">    impacting the remaining registry.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">for</span> <span class="n">eid</span> <span class="ow">in</span> <span class="n">eids_by_property</span><span class="p">(</span><span class="o">*</span><span class="n">properties</span><span class="p">):</span>
+        <span class="n">remove_entity</span><span class="p">(</span><span class="n">eid</span><span class="p">)</span></div>
+
+</pre></div>
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2025, Michael &#34;Dicker Dackel&#34; Lamertz
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer no-toc">
+      
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=d58853b1"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>

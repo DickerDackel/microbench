@@ -1,7 +1,7 @@
 [project]
 name = "tinybench"
 description = "tinybench"
-version = "0.0.1"
+version = "0.0.2"
 readme = "README.md"
 
 authors = [
@@ -18,9 +18,24 @@ license-files = ["LICENSE"]
 
 dependencies = []
 
+[dependency-groups]
+docs = [
+    "build",
+    "furo",
+    "setuptools",
+    "sphinx",
+    "sphinx-autobuild",
+    "sphinx-autodoc-typehints",
+    "sphinx-autodoc-toolbox",
+    "enum-tools[sphinx]",
+]
+
 [project.urls]
 homepage = "https://github.com/dickerdackel/tinybench"
 bugtracker = "https://github.com/DickerDackel/tinybench/issues"
+
+[tool.setuptools]
+include-package-data = true
 
 [build-system]
 requires = ["setuptools"]

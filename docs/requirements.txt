@@ -1,0 +1,9 @@
+build
+furo
+setuptools
+sphinx
+sphinx-autobuild
+git+https://forgejo.indieandmore.photography/dickerdackel/tinybench
+enum-tools[sphinx]
+sphinx-autodoc-typehints
+sphinx-autodoc-toolbox
